@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verdura | Tanaman Hias & Greenery Lifestyle</title>
+    <meta name="description" content="Pusat tanaman hias premium untuk mempercantik hunian Anda dengan nuansa natural.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config for Custom Colors/Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#064e3b',   // Emerald 900
+                            primary: '#10b981', // Emerald 500
+                            light: '#d1fae5',  // Emerald 100
+                            accent: '#d97706', // Amber 600
+                            cream: '#f5f5f0',  // Warm beige
+                            surface: '#ffffff',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #064e3b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #047857;
+        }
+
+        /* Hero Animation */
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-400 { animation-delay: 0.4s; }
+    </style>
+</head>
+<body class="font-sans text-gray-700 bg-brand-cream antialiased selection:bg-brand-dark selection:text-white">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent text-white py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i data-lucide="leaf" class="h-8 w-8 text-brand-primary"></i>
+                    <span class="font-serif text-2xl font-bold tracking-wide">Verdura.</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="hover:text-brand-primary transition-colors text-sm uppercase tracking-wider font-medium">Home</a>
+                    <a href="#about" class="hover:text-brand-primary transition-colors text-sm uppercase tracking-wider font-medium">About</a>
+                    <a href="#collection" class="hover:text-brand-primary transition-colors text-sm uppercase tracking-wider font-medium">Koleksi</a>
+                    <a href="#care" class="hover:text-brand-primary transition-colors text-sm uppercase tracking-wider font-medium">Perawatan</a>
+                    <a href="#blog" class="hover:text-brand-primary transition-colors text-sm uppercase tracking-wider font-medium">Journal</a>
+                    <a href="#contact" class="px-5 py-2.5 bg-brand-primary hover:bg-emerald-600 text-white rounded-full transition-all shadow-lg hover:shadow-xl font-medium text-sm">Kontak Kami</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-current focus:outline-none">
+                        <i data-lucide="menu" class="h-8 w-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark absolute top-full left-0 w-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-2 text-center">
+                <a href="#home" class="block px-3 py-2 text-white hover:text-brand-primary text-base font-medium">Home</a>
+                <a href="#about" class="block px-3 py-2 text-white hover:text-brand-primary text-base font-medium">About</a>
+                <a href="#collection" class="block px-3 py-2 text-white hover:text-brand-primary text-base font-medium">Koleksi</a>
+                <a href="#care" class="block px-3 py-2 text-white hover:text-brand-primary text-base font-medium">Perawatan</a>
+                <a href="#contact" class="block px-3 py-2 text-brand-primary font-bold">Kontak Kami</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1470058869958-2a77ade41c02?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Lush Indoor Plants" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-brand-dark/90"></div>
+        </div>
+
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+            <span class="block text-brand-primary font-medium tracking-[0.2em] mb-4 uppercase text-sm fade-in-up">Greenery Lifestyle</span>
+            <h1 class="font-serif text-5xl md:text-7xl font-bold mb-6 leading-tight fade-in-up delay-200">
+                Hadirkan Alam <br> <span class="text-brand-light italic font-normal">di Dalam Rumah</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto font-light fade-in-up delay-400">
+                Temukan koleksi tanaman hias premium yang dikurasi untuk menciptakan suasana tenang, segar, dan estetik di setiap sudut ruangan Anda.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in-up delay-400">
+                <a href="#collection" class="px-8 py-4 bg-brand-primary hover:bg-emerald-600 text-white rounded-full transition-all shadow-lg hover:shadow-brand-primary/50 font-medium">
+                    Lihat Koleksi
+                </a>
+                <a href="#about" class="px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white rounded-full transition-all font-medium">
+                    Tentang Kami
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white/70">
+            <i data-lucide="chevron-down" class="h-8 w-8"></i>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative group">
+                    <div class="absolute -inset-4 bg-brand-light rounded-2xl transform rotate-2 transition-transform group-hover:rotate-1"></div>
+                    <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Plant Shop Interior" class="relative rounded-2xl shadow-2xl w-full h-[500px] object-cover">
+                    <div class="absolute -bottom-6 -right-6 bg-brand-dark text-white p-6 rounded-xl shadow-xl hidden md:block">
+                        <p class="font-serif text-4xl mb-1">5+</p>
+                        <p class="text-sm uppercase tracking-wider text-gray-300">Tahun Pengalaman</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-brand-primary font-bold uppercase tracking-widest text-sm mb-3">Tentang Verdura</h2>
+                    <h3 class="font-serif text-4xl md:text-5xl text-brand-dark font-bold mb-6">Kami Menanam dengan <span class="italic text-brand-primary">Cinta & Dedikasi</span></h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Verdura lahir dari kecintaan mendalam terhadap alam. Kami percaya bahwa setiap tanaman memiliki cerita dan kemampuan untuk mengubah suasana hati serta kualitas udara di rumah Anda.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Kami tidak hanya menjual tanaman, tetapi kami memberikan panduan gaya hidup hijau. Setiap pot yang keluar dari green house kami telah dirawat dengan standar hortikultura terbaik untuk memastikan ia tumbuh subur bersama Anda.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 bg-brand-light rounded-full text-brand-dark">
+                                <i data-lucide="sprout" class="h-5 w-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Tanaman Sehat</h4>
+                                <p class="text-sm text-gray-500">Bebas hama & akar kuat</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 bg-brand-light rounded-full text-brand-dark">
+                                <i data-lucide="truck" class="h-5 w-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Pengiriman Aman</h4>
+                                <p class="text-sm text-gray-500">Garansi tanaman hidup</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="inline-flex items-center gap-2 text-brand-dark font-bold hover:text-brand-primary transition-colors border-b-2 border-brand-primary pb-1">
+                        Pelajari Lebih Lanjut <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-20 bg-brand-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-dark mb-4">Kategori Tanaman</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Temukan jenis tanaman yang sesuai dengan karakter ruangan dan tingkat keahlian merawat Anda.</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Category 1 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl aspect-[4/5] mb-4">
+                        <img src="https://images.unsplash.com/photo-1599598425947-646df7469145?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Indoor Plants" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+                    </div>
+                    <h3 class="text-center font-serif text-xl font-bold text-brand-dark group-hover:text-brand-primary transition-colors">Indoor Plants</h3>
+                </div>
+                <!-- Category 2 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl aspect-[4/5] mb-4">
+                        <img src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Succulents" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+                    </div>
+                    <h3 class="text-center font-serif text-xl font-bold text-brand-dark group-hover:text-brand-primary transition-colors">Kaktus & Sukulen</h3>
+                </div>
+                <!-- Category 3 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl aspect-[4/5] mb-4">
+                        <img src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hanging Plants" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+                    </div>
+                    <h3 class="text-center font-serif text-xl font-bold text-brand-dark group-hover:text-brand-primary transition-colors">Tanaman Gantung</h3>
+                </div>
+                <!-- Category 4 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl aspect-[4/5] mb-4">
+                        <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Large Plants" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+                    </div>
+                    <h3 class="text-center font-serif text-xl font-bold text-brand-dark group-hover:text-brand-primary transition-colors">Tanaman Besar</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Plants (Products) -->
+    <section id="collection" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-brand-primary font-bold uppercase tracking-widest text-sm mb-2">Best Seller</h2>
+                    <h3 class="font-serif text-4xl text-brand-dark font-bold">Pilihan Favorit</h3>
+                </div>
+                <a href="#" class="hidden md:flex items-center gap-2 text-brand-dark font-medium hover:text-brand-primary transition-colors">
+                    Lihat Semua <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Product Card 1 -->
+                <div class="group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 overflow-hidden">
+                    <div class="relative h-80 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Monstera Deliciosa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 bg-brand-primary text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Populer</span>
+                        <button class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg text-brand-dark hover:bg-brand-dark hover:text-white transition-colors transform translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 duration-300">
+                            <i data-lucide="shopping-bag" class="h-5 w-5"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-serif text-2xl font-bold text-brand-dark mb-1">Monstera Deliciosa</h4>
+                        <p class="text-gray-500 text-sm mb-4">Indoor • Low Light</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-brand-accent">Rp 250.000</span>
+                            <div class="flex text-yellow-400 text-sm">
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 overflow-hidden">
+                    <div class="relative h-80 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1598880940371-c756e026ce1c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fiddle Leaf Fig" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <button class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg text-brand-dark hover:bg-brand-dark hover:text-white transition-colors transform translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 duration-300">
+                            <i data-lucide="shopping-bag" class="h-5 w-5"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-serif text-2xl font-bold text-brand-dark mb-1">Fiddle Leaf Fig</h4>
+                        <p class="text-gray-500 text-sm mb-4">Indoor • Bright Light</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-brand-accent">Rp 350.000</span>
+                            <div class="flex text-yellow-400 text-sm">
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star-half" class="h-4 w-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 overflow-hidden">
+                    <div class="relative h-80 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1596541223130-5d31a73fb6c6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Snake Plant" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 bg-gray-800 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Sale</span>
+                        <button class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg text-brand-dark hover:bg-brand-dark hover:text-white transition-colors transform translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 duration-300">
+                            <i data-lucide="shopping-bag" class="h-5 w-5"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-serif text-2xl font-bold text-brand-dark mb-1">Sansevieria</h4>
+                        <p class="text-gray-500 text-sm mb-4">Outdoor/Indoor • Low Maint.</p>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="text-sm text-gray-400 line-through mr-2">Rp 150.000</span>
+                                <span class="text-xl font-bold text-brand-accent">Rp 120.000</span>
+                            </div>
+                            <div class="flex text-yellow-400 text-sm">
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center md:hidden">
+                <a href="#" class="inline-flex items-center gap-2 text-brand-dark font-medium hover:text-brand-primary transition-colors">
+                    Lihat Semua <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Care Tips Section -->
+    <section id="care" class="py-24 bg-brand-dark text-white relative overflow-hidden">
+        <!-- Decoration SVG -->
+        <div class="absolute top-0 right-0 opacity-10 pointer-events-none">
+             <i data-lucide="leaf" class="h-96 w-96 text-white transform translate-x-1/3 -translate-y-1/3"></i>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-brand-primary font-bold uppercase tracking-widest text-sm mb-3">Plant Care 101</h2>
+                    <h3 class="font-serif text-4xl md:text-5xl font-bold mb-6">Tips Perawatan Agar Tanaman <br> <span class="text-brand-primary">Tetap Bahagia</span></h3>
+                    <p class="text-gray-300 mb-8 leading-relaxed text-lg">
+                        Merawat tanaman tidak harus rumit. Dengan memahami 3 pilar dasar ini, tanaman Anda akan tumbuh subur dan mempercantik ruangan lebih lama.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-4 p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors border border-white/10">
+                            <div class="bg-brand-primary p-3 rounded-full h-fit">
+                                <i data-lucide="sun" class="h-6 w-6 text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-1">Pencahayaan</h4>
+                                <p class="text-gray-300 text-sm">Sesuaikan jenis tanaman dengan intensitas cahaya. Mayoritas tanaman indoor menyukai cahaya terang tidak langsung.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors border border-white/10">
+                            <div class="bg-brand-primary p-3 rounded-full h-fit">
+                                <i data-lucide="droplets" class="h-6 w-6 text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-1">Penyiraman</h4>
+                                <p class="text-gray-300 text-sm">Jangan menyiram berlebihan. Cek kelembapan tanah dengan jari sedalam 2-3 cm sebelum menyiram.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors border border-white/10">
+                            <div class="bg-brand-primary p-3 rounded-full h-fit">
+                                <i data-lucide="thermometer" class="h-6 w-6 text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-1">Suhu & Kelembapan</h4>
+                                <p class="text-gray-300 text-sm">Jaga suhu ruangan stabil (20-25°C). Semprotkan air tipis pada daun untuk tanaman tropis.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden lg:block relative">
+                    <img src="https://images.unsplash.com/photo-1592150621744-aca64f48394a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Watering Plant" class="rounded-2xl shadow-2xl border-4 border-white/10 w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us (Features) -->
+    <section class="py-20 bg-brand-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-dark mb-12">Kenapa Memilih Verdura?</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all text-center group">
+                    <div class="w-16 h-16 bg-brand-light text-brand-dark rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-brand-primary group-hover:text-white transition-colors">
+                        <i data-lucide="shield-check" class="h-8 w-8"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-brand-dark">Kualitas Premium</h4>
+                    <p class="text-gray-500 text-sm">Tanaman dikurasi dari petani terbaik dan bebas hama.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all text-center group">
+                    <div class="w-16 h-16 bg-brand-light text-brand-dark rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-brand-primary group-hover:text-white transition-colors">
+                        <i data-lucide="truck" class="h-8 w-8"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-brand-dark">Pengiriman Aman</h4>
+                    <p class="text-gray-500 text-sm">Packaging khusus anti-guncangan agar tanaman tiba segar.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all text-center group">
+                    <div class="w-16 h-16 bg-brand-light text-brand-dark rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-brand-primary group-hover:text-white transition-colors">
+                        <i data-lucide="message-circle-heart" class="h-8 w-8"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-brand-dark">Konsultasi Gratis</h4>
+                    <p class="text-gray-500 text-sm">Bingung merawat? Tim ahli kami siap membantu Anda.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all text-center group">
+                    <div class="w-16 h-16 bg-brand-light text-brand-dark rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-brand-primary group-hover:text-white transition-colors">
+                        <i data-lucide="refresh-cw" class="h-8 w-8"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-brand-dark">Garansi 7 Hari</h4>
+                    <p class="text-gray-500 text-sm">Tanaman mati saat sampai? Kami ganti baru, gratis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-dark mb-4">Paket Berlangganan</h2>
+                <p class="text-gray-600">Dapatkan tanaman baru setiap bulan untuk koleksi rumah Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Basic -->
+                <div class="border border-gray-200 rounded-2xl p-8 hover:border-brand-primary transition-colors">
+                    <h3 class="font-serif text-2xl font-bold text-brand-dark mb-2">Pemula</h3>
+                    <div class="text-4xl font-bold text-brand-primary mb-6">Rp 150rb<span class="text-base text-gray-500 font-normal">/bulan</span></div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-2 text-gray-600"><i data-lucide="check" class="h-5 w-5 text-brand-primary"></i> 1 Tanaman Kecil (Easy Care)</li>
+                        <li class="flex items-center gap-2 text-gray-600"><i data-lucide="check" class="h-5 w-5 text-brand-primary"></i> Pot Terakota Standar</li>
+                        <li class="flex items-center gap-2 text-gray-600"><i data-lucide="check" class="h-5 w-5 text-brand-primary"></i> Kartu Panduan Perawatan</li>
+                    </ul>
+                    <button class="w-full py-3 border-2 border-brand-dark text-brand-dark font-bold rounded-lg hover:bg-brand-dark hover:text-white transition-all">Pilih Paket</button>
+                </div>
+
+                <!-- Popular -->
+                <div class="border-2 border-brand-primary bg-brand-light/20 rounded-2xl p-8 relative transform md:-translate-y-4 shadow-xl">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-brand-primary text-white px-4 py-1 rounded-full text-sm font-bold tracking-wide uppercase">Paling Laris</div>
+                    <h3 class="font-serif text-2xl font-bold text-brand-dark mb-2">Hobbyist</h3>
+                    <div class="text-4xl font-bold text-brand-primary mb-6">Rp 350rb<span class="text-base text-gray-500 font-normal">/bulan</span></div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-2 text-gray-600"><i data-lucide="check" class="h-5 w-5 text-brand-primary"></i> 1 Tanaman Medium Premium</li>
+                        <li class="flex items-center gap-2 text-gray-600"><i data-lucide="check" class="h-5 w-5 text-brand-primary"></i> Pot Keramik Estetik</li>
+                        <li class="flex items-center gap-2 text-gray-600"><i data-lucide="check" class="h-5 w-5 text-brand-primary"></i> Media Tanam Premium</li>
+                        <li class="flex items-center gap-2 text-gray-600"><i data-lucide="check" class="h-5 w-5 text-brand-primary"></i> Konsultasi Prioritas</li>
+                    </ul>
+                    <button class="w-full py-3 bg-brand-primary text-white font-bold rounded-lg hover:bg-emerald-600 transition-all shadow-md">Pilih Paket</button>
+                </div>
+
+                <!-- Pro -->
+                <div class="border border-gray-200 rounded-2xl p-8 hover:border-brand-primary transition-colors">
+                    <h3 class="font-serif text-2xl font-bold text-brand-dark mb-2">Urban Jungle</h3>
+                    <div class="text-4xl font-bold text-brand-primary mb-6">Rp 750rb<span class="text-base text-gray-500 font-normal">/bulan</span></div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-2 text-gray-600"><i data-lucide="check" class="h-5 w-5 text-brand-primary"></i> 1 Tanaman Besar (XL)</li>
+                        <li class="flex items-center gap-2 text-gray-600"><i data-lucide="check" class="h-5 w-5 text-brand-primary"></i> Pot Premium (Rotan/Semen)</li>
+                        <li class="flex items-center gap-2 text-gray-600"><i data-lucide="check" class="h-5 w-5 text-brand-primary"></i> Pupuk & Nutrisi Sebulan</li>
+                        <li class="flex items-center gap-2 text-gray-600"><i data-lucide="check" class="h-5 w-5 text-brand-primary"></i> Kunjungan Perawatan (Jkt Only)</li>
+                    </ul>
+                    <button class="w-full py-3 border-2 border-brand-dark text-brand-dark font-bold rounded-lg hover:bg-brand-dark hover:text-white transition-all">Pilih Paket</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-brand-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-serif text-3xl md:text-4xl font-bold text-center mb-16">Apa Kata Mereka?</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white/10 p-8 rounded-2xl backdrop-blur-sm border border-white/10">
+                    <div class="flex gap-1 text-brand-accent mb-4">
+                        <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"Monstera yang saya beli sangat sehat dan rimbun. Packagingnya aman banget, padahal kirim ke luar kota. Sangat recommended!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Customer" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h5 class="font-bold">Sarah Wijaya</h5>
+                            <p class="text-xs text-brand-primary">Ibu Rumah Tangga</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 p-8 rounded-2xl backdrop-blur-sm border border-white/10">
+                    <div class="flex gap-1 text-brand-accent mb-4">
+                        <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"Baru pertama kali coba rawat tanaman, admin Verdura sangat membantu konsultasi. Sekarang meja kerja saya jadi lebih fresh."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Customer" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h5 class="font-bold">Budi Santoso</h5>
+                            <p class="text-xs text-brand-primary">Freelancer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 p-8 rounded-2xl backdrop-blur-sm border border-white/10">
+                    <div class="flex gap-1 text-brand-accent mb-4">
+                        <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        <i data-lucide="star-half" class="h-5 w-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"Koleksi potnya estetik sekali, cocok buat rumah minimalis. Pengiriman cepat dan rapi. Pasti bakal order lagi."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Customer" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h5 class="font-bold">Jessica Tan</h5>
+                            <p class="text-xs text-brand-primary">Interior Designer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 bg-brand-cream">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-serif text-3xl font-bold text-center text-brand-dark mb-12">Pertanyaan Umum (FAQ)</h2>
+            
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-brand-dark">Apakah pengiriman aman untuk tanaman hidup?</span>
+                        <i data-lucide="chevron-down" class="h-5 w-5 text-gray-500 transition-transform duration-300"></i>
+                    </button>
+                    <div class="px-6 py-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-gray-50 text-gray-600">
+                        <p class="pb-4 pt-2 text-sm">Sangat aman. Kami menggunakan teknik packaging khusus berlapis yang menjaga kelembapan tanah dan melindungi daun serta batang dari guncangan. Jika tanaman mati saat sampai (dengan video unboxing), kami ganti baru.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 2 -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-brand-dark">Bagaimana jika saya tidak bisa merawat tanaman?</span>
+                        <i data-lucide="chevron-down" class="h-5 w-5 text-gray-500 transition-transform duration-300"></i>
+                    </button>
+                    <div class="px-6 py-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-gray-50 text-gray-600">
+                        <p class="pb-4 pt-2 text-sm">Tenang saja! Kami menyertakan kartu panduan perawatan (Care Card) spesifik untuk setiap tanaman yang Anda beli. Anda juga bisa memilih kategori 'Low Maintenance' untuk pemula.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-brand-dark">Berapa lama waktu pengiriman?</span>
+                        <i data-lucide="chevron-down" class="h-5 w-5 text-gray-500 transition-transform duration-300"></i>
+                    </button>
+                    <div class="px-6 py-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-gray-50 text-gray-600">
+                        <p class="pb-4 pt-2 text-sm">Untuk Jabodetabek, pengiriman bisa Instant/Sameday. Untuk luar kota, estimasi reguler 2-4 hari kerja tergantung lokasi. Kami hanya mengirim tanaman di hari Senin-Kamis untuk menghindari tanaman tertahan di gudang ekspedisi saat weekend.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog / Journal -->
+    <section id="blog" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-brand-primary font-bold uppercase tracking-widest text-sm mb-2">Plant Journal</h2>
+                    <h3 class="font-serif text-4xl text-brand-dark font-bold">Artikel Terbaru</h3>
+                </div>
+                <a href="#" class="hidden md:flex items-center gap-2 text-brand-dark font-medium hover:text-brand-primary transition-colors">
+                    Baca Semua <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Article 1 -->
+                <article class="group cursor-pointer">
+                    <div class="rounded-2xl overflow-hidden mb-4 h-56">
+                        <img src="https://images.unsplash.com/photo-1463320726281-696a485928c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Blog 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="text-sm text-brand-primary font-bold mb-2">Tips Perawatan • 20 Okt 2023</div>
+                    <h4 class="font-serif text-xl font-bold text-brand-dark mb-2 group-hover:text-brand-primary transition-colors">Kenapa Daun Monstera Menguning? Ini Solusinya.</h4>
+                    <p class="text-gray-500 text-sm line-clamp-2">Penyiraman berlebih sering menjadi penyebab utama daun menguning pada tanaman Monstera...</p>
+                </article>
+                <!-- Article 2 -->
+                <article class="group cursor-pointer">
+                    <div class="rounded-2xl overflow-hidden mb-4 h-56">
+                        <img src="https://images.unsplash.com/photo-1512428813830-c62553074ed7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Blog 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="text-sm text-brand-primary font-bold mb-2">Inspirasi • 15 Okt 2023</div>
+                    <h4 class="font-serif text-xl font-bold text-brand-dark mb-2 group-hover:text-brand-primary transition-colors">5 Tanaman Pembersih Udara Terbaik untuk Kamar Tidur</h4>
+                    <p class="text-gray-500 text-sm line-clamp-2">Tidur lebih nyenyak dengan udara yang lebih bersih berkat bantuan tanaman-tanaman ini...</p>
+                </article>
+                <!-- Article 3 -->
+                <article class="group cursor-pointer">
+                    <div class="rounded-2xl overflow-hidden mb-4 h-56">
+                        <img src="https://images.unsplash.com/photo-1446071103084-c257b5f70672?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Blog 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="text-sm text-brand-primary font-bold mb-2">DIY • 10 Okt 2023</div>
+                    <h4 class="font-serif text-xl font-bold text-brand-dark mb-2 group-hover:text-brand-primary transition-colors">Cara Repotting Tanaman Tanpa Membuat Stress</h4>
+                    <p class="text-gray-500 text-sm line-clamp-2">Langkah demi langkah memindahkan tanaman ke pot baru agar akar tetap sehat dan tumbuh...</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-brand-light/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
+                <!-- Contact Info -->
+                <div class="bg-brand-dark text-white p-10 md:p-12 md:w-2/5 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif text-3xl font-bold mb-6">Hubungi Kami</h3>
+                        <p class="text-gray-300 mb-8">Punya pertanyaan seputar perawatan tanaman atau ingin konsultasi untuk dekorasi kantor? Kami siap membantu.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <i data-lucide="phone" class="h-6 w-6 text-brand-primary"></i>
+                                <span>+62 812 3456 7890</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <i data-lucide="mail" class="h-6 w-6 text-brand-primary"></i>
+                                <span>hello@verdura.id</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <i data-lucide="map-pin" class="h-6 w-6 text-brand-primary"></i>
+                                <span>Jl. Kemang Raya No. 12, Jakarta Selatan</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-12 flex gap-4">
+                        <a href="#" class="p-2 bg-white/10 rounded-full hover:bg-brand-primary transition-colors"><i data-lucide="instagram" class="h-5 w-5"></i></a>
+                        <a href="#" class="p-2 bg-white/10 rounded-full hover:bg-brand-primary transition-colors"><i data-lucide="facebook" class="h-5 w-5"></i></a>
+                        <a href="#" class="p-2 bg-white/10 rounded-full hover:bg-brand-primary transition-colors"><i data-lucide="twitter" class="h-5 w-5"></i></a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="p-10 md:p-12 md:w-3/5">
+                    <form onsubmit="event.preventDefault(); alert('Pesan Anda telah terkirim! Terima kasih.');" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Nama Depan</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Nama Belakang</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all" placeholder="Doe">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all" placeholder="john@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Pesan</label>
+                            <textarea rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all" placeholder="Tulis pesan Anda di sini..."></textarea>
+                        </div>
+                        <button type="submit" class="px-8 py-3 bg-brand-dark text-white font-bold rounded-lg hover:bg-brand-primary transition-all shadow-lg">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <i data-lucide="leaf" class="h-6 w-6 text-brand-primary"></i>
+                        <span class="font-serif text-2xl font-bold">Verdura.</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Menghadirkan keindahan alam ke dalam hunian Anda. Tumbuh bersama, hidup lebih sehat.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Navigasi</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#home" class="hover:text-brand-primary transition-colors">Home</a></li>
+                        <li><a href="#collection" class="hover:text-brand-primary transition-colors">Koleksi</a></li>
+                        <li><a href="#care" class="hover:text-brand-primary transition-colors">Tips Perawatan</a></li>
+                        <li><a href="#about" class="hover:text-brand-primary transition-colors">Tentang Kami</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Bantuan</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-brand-primary transition-colors">FAQ</a></li>
+                        <li><a href="#" class="hover:text-brand-primary transition-colors">Pengiriman & Retur</a></li>
+                        <li><a href="#" class="hover:text-brand-primary transition-colors">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="hover:text-brand-primary transition-colors">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Newsletter</h4>
+                    <p class="text-gray-400 text-sm mb-4">Dapatkan tips perawatan gratis & promo menarik.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Email Anda" class="w-full px-4 py-2 rounded-l-lg bg-white/10 border border-white/20 text-white focus:outline-none focus:border-brand-primary">
+                        <button class="bg-brand-primary px-4 py-2 rounded-r-lg hover:bg-emerald-600 transition-colors">
+                            <i data-lucide="send" class="h-4 w-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 mt-12 pt-8 text-center text-sm text-gray-500">
+                <p>&copy; 2023 Verdura Plants. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" onclick="scrollToTop()" class="fixed bottom-8 right-8 z-50 bg-brand-primary text-white p-3 rounded-full shadow-xl translate-y-20 opacity-0 transition-all duration-300 hover:bg-emerald-600 focus:outline-none">
+        <i data-lucide="arrow-up" class="h-6 w-6"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        const logoText = document.querySelector('#navbar span');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-md', 'text-brand-dark');
+                navbar.classList.remove('bg-transparent', 'text-white');
+            } else {
+                navbar.classList.add('bg-transparent', 'text-white');
+                navbar.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-md', 'text-brand-dark');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Back to Top Logic
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('translate-y-20', 'opacity-0');
+            } else {
+                backToTopBtn.classList.add('translate-y-20', 'opacity-0');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // FAQ Accordion
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i'); // Select the chevron icon inside the button
+            
+            // Toggle Content Max-Height
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                // Rotate icon back
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                // Close other open FAQs (Optional - for accordion behavior)
+                const allContents = document.querySelectorAll('.max-h-0');
+                // allContents.forEach(el => el.style.maxHeight = null); // Uncomment if you want only one open at a time
+
+                content.style.maxHeight = content.scrollHeight + "px";
+                // Rotate icon
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+    </script>
+</body>
+</html>
